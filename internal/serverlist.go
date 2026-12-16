@@ -6,5 +6,6 @@ import (
 
 func IKtServerList() ([]Server, error) {
 	var list ServerListResponse
-	return list.Servers, apiCall("/server/list", sessionToken, ServerListRequest{}, &list)
+	err := apiCall("/server/list", sessionToken, ServerListRequest{}, &list)
+	return list.Servers, err
 }

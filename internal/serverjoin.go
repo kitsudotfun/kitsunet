@@ -21,5 +21,6 @@ func IKtServerJoin(id PeerID, password string) error {
 		return err
 	}
 
-	return cm.addPeer(join.ServerID, join.ServerAddr)
+	err = cm.addPeer(join.ServerID, join.ServerAddr)
+	return err
 }

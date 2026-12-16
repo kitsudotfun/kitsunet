@@ -77,9 +77,11 @@ func (cm *ConnectionManager) deletePeer(id PeerID) error {
 		}
 
 		cm.peers = slices.Delete(cm.peers, i, i+1)
+
 		close(peer.inbox)
 
-		return peer.send(append([]byte(PeerMagic), PeerDisconnect))
+		err := peer.send(append([]byte(PeerMagic), PeerDisconnect))
+		return err
 	}
 
 	return ErrPeerUnknown
@@ -191,11 +193,7 @@ func (p *Peer) keepAliveLoop() {
 
 func (p *Peer) send(b []byte) error {
 	_, err := p.cm.conn.WriteToUDPAddrPort(b, p.addr)
-	if err != nil {
-		return err
-	}
-
-	return nil
+	return err
 }
 
 func (p *Peer) receive(blocking bool) []byte {
@@ -213,5 +211,6 @@ func (p *Peer) receive(blocking bool) []byte {
 }
 
 func IKtPeerDisconnect(id PeerID) error {
-	return cm.deletePeer(id)
+	err := cm.deletePeer(id)
+	return err
 }

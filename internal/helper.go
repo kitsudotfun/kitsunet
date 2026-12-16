@@ -53,7 +53,8 @@ func apiCall[reqT any, resT any](endpoint string, auth string, req reqT, res *re
 
 	defer resp.Body.Close()
 
-	return json.NewDecoder(resp.Body).Decode(res)
+	err = json.NewDecoder(resp.Body).Decode(res)
+	return err
 }
 
 func natnegCall[reqT any, resT any](packetType byte, req reqT, res *resT) error {
@@ -82,7 +83,8 @@ func natnegCall[reqT any, resT any](packetType byte, req reqT, res *resT) error 
 		return ErrUnexpectedResponse
 	}
 
-	return json.Unmarshal(data[1:], res)
+	err = json.Unmarshal(data[1:], res)
+	return err
 }
 
 func getProofSolution(key []byte, salt []byte, difficulty int) []byte {
